@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GTLingo - Privacy Policy</title>
+  <meta name="description" content="GTLingo privacy policy. GTLingo translates on your phone and does not collect your voice, text or translations.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/logo_without_text.png">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --parchment: #FFF8F2;
+      --parchment-dark: #F5EDE4;
+      --parchment-deep: #EBE1D5;
+      --ink: #1E1B16;
+      --ink-muted: #675D52;
+      --outline: #7F7667;
+      --outline-light: #C0B7A8;
+      --primary-gold: #765A1B;
+      --gold-container: #D4B068;
+      --madder-red: #BA1A1A;
+      
+      /* Gradients matching App Theme */
+      --brass-gradient: linear-gradient(135deg, #E7C278 0%, #765A1B 50%, #5C4302 100%);
+      --soft-shadow: 0 12px 30px rgba(30, 27, 22, 0.06);
+      --heavy-shadow: 0 20px 40px rgba(30, 27, 22, 0.12);
+      --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: var(--parchment);
+      background-image: 
+        radial-gradient(var(--parchment-dark) 1px, transparent 1px),
+        radial-gradient(var(--parchment-dark) 1px, transparent 1px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif-font {
+      font-family: 'Noto Serif', serif;
+      font-weight: 500;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: rgba(255, 248, 242, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: var(--transition-smooth);
+    }
+
+    header.scrolled {
+      box-shadow: 0 4px 20px rgba(30, 27, 22, 0.05);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .logo-img {
+      height: 40px;
+      width: auto;
+      border-radius: 8px;
+    }
+
+    .logo-text {
+      font-family: 'Noto Serif', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: var(--transition-smooth);
+      position: relative;
+      padding: 0.25rem 0;
+    }
+
+    .nav-link:hover {
+      color: var(--primary-gold);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--primary-gold);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-link.active {
+      color: var(--primary-gold);
+    }
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Privacy Policy Content Area */
+    .policy-wrapper {
+      max-width: 900px;
+      margin: 4rem auto 6rem auto;
+      padding: 0 2rem;
+    }
+
+    .policy-card {
+      background: var(--parchment);
+      border: 3px double var(--outline);
+      border-radius: 20px;
+      padding: 4rem 3.5rem;
+      box-shadow: var(--heavy-shadow);
+      position: relative;
+    }
+
+    .policy-card::before {
+      content: '';
+      position: absolute;
+      top: 6px; left: 6px; right: 6px; bottom: 6px;
+      border: 1px dashed var(--outline-light);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+
+    h1 {
+      font-size: 3rem;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .last-updated {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      margin-bottom: 2.5rem;
+      font-style: italic;
+      border-bottom: 1px dashed var(--outline);
+      padding-bottom: 1rem;
+    }
+
+    .intro-text {
+      font-size: 1.15rem;
+      color: var(--ink-muted);
+      margin-bottom: 2.5rem;
+      border-left: 3px solid var(--primary-gold);
+      padding-left: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 1.25rem;
+      background: var(--brass-gradient);
+      border: 1px solid var(--ink);
+      border-radius: 2px;
+      margin-right: 0.75rem;
+    }
+
+    p {
+      margin-bottom: 1.25rem;
+      color: var(--ink-muted);
+      font-size: 1rem;
+    }
+
+    ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      color: var(--ink-muted);
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+      position: relative;
+      list-style-type: square;
+    }
+
+    /* Highlight box styled to match the app screenshot */
+    .highlight-box {
+      background-color: var(--parchment-dark);
+      border: 1px dashed var(--outline);
+      padding: 1.75rem;
+      border-radius: 12px;
+      margin: 2rem 0;
+      position: relative;
+    }
+
+    .highlight-box p {
+      margin-bottom: 0;
+      font-weight: 600;
+      color: var(--primary-gold);
+      font-family: 'Noto Serif', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+    }
+
+    a {
+      color: var(--primary-gold);
+      text-decoration: underline;
+      font-weight: 600;
+      transition: var(--transition-smooth);
+    }
+
+    a:hover {
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--outline);
+      background-color: var(--ink);
+      color: var(--parchment-dark);
+      padding: 4rem 2rem;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Noto Serif', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--parchment);
+      text-decoration: none;
+    }
+
+    .footer-desc {
+      color: #9e9180;
+      font-size: 0.9rem;
+      max-width: 300px;
+    }
+
+    .footer-links-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .footer-col-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-container);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-link a {
+      color: #b7a998;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--transition-smooth);
+    }
+
+    .footer-link a:hover {
+      color: var(--parchment);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 3rem auto 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid #3d342a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #8c7e6d;
+    }
+
+    @media (max-width: 768px) {
+      .policy-card {
+        padding: 2.5rem 1.75rem;
+      }
+      h1 {
+        font-size: 2.25rem;
+      }
+      .footer-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+
+    /* Mobile nav: stack links under the logo so nothing gets cut off */
+    @media (max-width: 640px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+      }
+      .nav-links {
+        gap: 1.5rem;
+      }
+      .nav-link {
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Nav -->
+  <header id="main-header">
+    <div class="nav-container">
+      <a href="../" class="logo">
+        <img src="../assets/logo_without_text.png" alt="GTLingo logo" class="logo-img">
+        <span class="logo-text">GTLingo</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#features" class="nav-link">Features</a>
+        <a href="../#how-it-works" class="nav-link">How it works</a>
+        <a href="./" class="nav-link active" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Document Container -->
+  <main class="policy-wrapper">
+    <article class="policy-card">
+      <h1>Privacy Policy</h1>
+      <p class="last-updated">Last updated: December 10, 2026</p>
+
+      <p class="intro-text">
+        This page explains what happens to your information when you use the GTLingo app
+        ("GTLingo", "we", "us" or "our"). The short version: your voice, your text and your
+        translations stay on your phone.
+      </p>
+
+      <h2>1. Everything happens on your phone</h2>
+      <p>
+        GTLingo translates between English, Spanish and Guyanese Creolese, and it is built to work without internet.
+      </p>
+
+      <div class="highlight-box">
+        <p>
+          We do not collect, store or send your voice recordings, the things you say or type, or your
+          translation history to any server or to anyone else. Listening to your voice, translating and
+          reading translations out loud all happen on your phone.
+        </p>
+      </div>
+
+      <h2>2. Ads and the information they use</h2>
+      <p>
+        GTLingo is free, and ads help pay for it. The ads come from <strong>Google AdMob</strong>.
+      </p>
+      <p>
+        To show ads, Google AdMob may collect some information about your phone, such as:
+      </p>
+      <ul>
+        <li>Your IP address (which can give a rough idea of where you are)</li>
+        <li>Your phone's advertising ID (such as the Google Advertising ID or Apple IDFA)</li>
+        <li>Basic phone details (model, maker and system version)</li>
+        <li>How you interact with ads (views and taps)</li>
+      </ul>
+      <p>
+        To learn how Google uses this information, see
+        <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google's advertising and privacy policies</a>.
+      </p>
+
+      <h2>3. Permissions the app asks for</h2>
+      <p>
+        GTLingo asks for these permissions so its features work:
+      </p>
+      <ul>
+        <li><strong>Microphone:</strong> so you can speak instead of typing. Your voice is handled on your phone as you speak. It is never saved or sent anywhere.</li>
+        <li><strong>Storage:</strong> to save the translation and voice files the app needs to work offline.</li>
+        <li><strong>Internet:</strong> to download those files the first time you set up the app, and to show ads.</li>
+      </ul>
+
+      <h2>4. What is saved, and where</h2>
+      <p>
+        You can save phrases and keep a history of your translations. These are kept only on your phone.
+        We cannot see them. If you uninstall the app, they are deleted for good.
+      </p>
+
+      <h2>5. Children</h2>
+      <p>
+        GTLingo is not meant for children under 13, and we do not knowingly collect personal information
+        from them. If we learn that a child under 13 has given us personal information, we delete it right
+        away. If you are a parent or guardian and think your child has given us personal information,
+        please contact us.
+      </p>
+
+      <h2>6. Changes to this policy</h2>
+      <p>
+        We may update this policy from time to time. When we do, we will post the new version on this
+        page and change the date at the top. Changes take effect as soon as they are posted, so please
+        check back now and then.
+      </p>
+
+      <h2>7. Contact us</h2>
+      <p>
+        Questions about this policy? Email us at
+        <a href="mailto:gtlingo@onetech.gy">gtlingo@onetech.gy</a>.
+      </p>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="../" class="footer-logo">GTLingo</a>
+        <p class="footer-desc">
+          Translate between English, Spanish and Guyanese Creolese, anywhere, even offline.
+        </p>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Pages</h4>
+        <ul class="footer-links">
+          <li class="footer-link"><a href="../">Home</a></li>
+          <li class="footer-link"><a href="../#features">Features</a></li>
+          <li class="footer-link"><a href="./">Privacy policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Contact us</h4>
+        <ul class="footer-links">
+          <li class="footer-link"><a href="mailto:gtlingo@onetech.gy">gtlingo@onetech.gy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 GTLingo. Developed by OneTech. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Script for Scroll Effects -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const header = document.getElementById('main-header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
