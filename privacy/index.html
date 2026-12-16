@@ -347,6 +347,14 @@
       color: #8c7e6d;
     }
 
+    /* Keep the policy text styles out of the footer, so it matches the home page */
+    footer p { margin: 0; color: inherit; font-size: inherit; }
+    footer ul { margin: 0; padding: 0; }
+    footer li { margin: 0; list-style-type: none; }
+    footer a { font-weight: inherit; }
+
+    .footer-bottom a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
     @media (max-width: 768px) {
       .policy-card {
         padding: 2.5rem 1.75rem;
@@ -511,7 +519,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; 2026 GTLingo. Developed by OneTech. All rights reserved.</p>
+      <p>&copy; 2026 GTLingo. Developed by OneTech. All rights reserved. &middot; <a href="https://www.openstreetmap.org/copyright">Map data &copy; OpenStreetMap contributors</a></p>
     </div>
   </footer>
 

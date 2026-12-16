@@ -7,7 +7,7 @@
   <meta name="description" content="GTLingo translates between English, Spanish and Guyanese Creolese by voice or text. Works without internet and keeps your words on your phone. Free on Android.">
   
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/logo_without_text.png">
+  <link rel="icon" type="image/webp" href="assets/journey/logo_without_text.webp">
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -632,34 +632,35 @@
       color: var(--ink-muted);
     }
 
-    /* Showcase Banner section */
-    .banner-section {
-      max-width: 1000px;
-      margin: 2rem auto 6rem auto;
-      padding: 0 2rem;
-    }
-    
-    .app-banner-card {
-      border: 3px double var(--outline);
-      background: var(--parchment-dark);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--soft-shadow);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 2rem;
-      text-align: center;
-    }
-    
-    .app-banner-img {
-      max-width: 100%;
-      height: auto;
-      max-height: 400px;
-      border-radius: 12px;
-      border: 1px solid var(--outline);
-      margin-top: 1.5rem;
-      box-shadow: var(--heavy-shadow);
+    /* The app, on a phone you can turn */
+    .app-section { background: radial-gradient(60% 80% at 30% 45%, #f7e3bb, var(--parchment-dark) 70%); overflow: hidden; }
+    .app-inner { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; }
+    .app-phone { position: relative; height: min(720px, 84vh); touch-action: pan-y; cursor: grab; }
+    .app-phone.held { cursor: grabbing; }
+    .app-phone img { position: absolute; inset: 4% 0; margin: auto; height: 92%; width: auto; border-radius: 34px; border: 8px solid #221d17; box-shadow: var(--heavy-shadow); }
+    .app-phone.live img { display: none; }
+    .app-phone canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+    .app-copy h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .app-copy > p { color: var(--ink-muted); font-size: 1.1rem; max-width: 42ch; }
+    .app-tabs { margin: 2rem 0 1.25rem; border-top: 1px solid #d8cab6; }
+    .app-tabs[hidden] { display: none; }
+    .app-tabs button { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: baseline; width: 100%; text-align: left; font: inherit; color: var(--ink-muted); background: none; border: 0; border-bottom: 1px solid #d8cab6; padding: 1.05rem 0.25rem; cursor: pointer; transition: color 0.2s, padding 0.3s; }
+    .app-tabs b { font-size: 1.1rem; color: var(--ink); }
+    .app-tabs button:hover { padding-left: 0.75rem; }
+    .app-tabs button[aria-pressed="true"] b { color: var(--primary-gold); }
+    .app-tabs button[aria-pressed="true"] { color: var(--ink); }
+    .app-tabs button:focus-visible { outline: 3px solid var(--primary-gold); outline-offset: 2px; }
+    .app-copy > .app-hint { font-size: 0.95rem; }
+    @media (max-width: 860px) {
+      .app-inner { grid-template-columns: 1fr; gap: 1.5rem; padding: 3rem 1.5rem; }
+      .app-copy { order: -1; display: contents; }
+      .app-copy h2 { order: -2; margin: 0; }
+      .app-copy > p { order: -1; }
+      .app-phone { height: min(600px, 70vh); }
+      .app-tabs { margin: 0; }
+      .app-copy > .app-hint { order: 1; text-align: center; max-width: none; margin-top: -1rem; }
+      .app-tabs { order: 2; }
+      .app-tabs button { grid-template-columns: 1fr; gap: 0.1rem; }
     }
 
     /* Bottom CTA Section */
@@ -765,6 +766,8 @@
       color: #8c7e6d;
     }
 
+    .footer-bottom a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
     /* Keyframe Animations */
     @keyframes fadeIn {
       from {
@@ -847,6 +850,8 @@
       }
     }
   </style>
+  <script>document.documentElement.classList.add("gt-loading"); document.addEventListener("DOMContentLoaded",()=>document.documentElement.classList.remove("gt-loading"))</script><link rel="stylesheet" href="assets/journey/story.css">
+  <script type="module" src="assets/journey/story.js"></script>
 </head>
 <body>
 
@@ -854,7 +859,7 @@
   <header id="main-header">
     <div class="nav-container">
       <a href="./" class="logo" id="nav-logo">
-        <img src="assets/logo_without_text.png" alt="GTLingo logo" class="logo-img">
+        <img src="assets/journey/logo_without_text.webp" alt="GTLingo logo" class="logo-img">
         <span class="logo-text">GTLingo</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
@@ -864,6 +869,8 @@
       </nav>
     </div>
   </header>
+
+  <section id="journey" hidden aria-label="Explore GTLingo"></section>
 
   <!-- Hero Section -->
   <section class="hero" aria-labelledby="hero-title">
@@ -875,7 +882,7 @@
       </p>
 
       <div class="cta-group">
-        <a href="https://play.google.com/store" class="btn-brass" id="btn-download-play">
+        <a href="https://play.google.com/store/apps/details?id=com.ontech.gtlingo" class="btn-brass" id="btn-download-play">
           <svg style="width:20px;height:20px" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="currentColor" d="M3,5.27V18.73L16.55,12L3,5.27M17.87,11.33L19.42,12.1L17.87,12.87L16.89,12L17.87,11.33M3,3.15L17.38,10.28L19.9,11.5L20.25,11.67L20.5,11.8L20.67,11.9L20.73,12L20.67,12.1L20.5,12.2L20.25,12.33L19.9,12.5L17.38,13.72L3,20.85V3.15Z" />
           </svg>
@@ -896,15 +903,15 @@
         </div>
 
         <div class="device-screen" id="device-screen-container">
-          <img src="assets/screenshots/1_splash.jpg" alt="GTLingo welcome screen" class="screenshot-slide active" data-step="1/9" data-title="Welcome">
-          <img src="assets/screenshots/2_onboarding_speak.jpg" alt="Just speak and GTLingo listens" class="screenshot-slide" data-step="2/9" data-title="Just speak">
-          <img src="assets/screenshots/3_onboarding_offline.jpg" alt="Works without internet" class="screenshot-slide" data-step="3/9" data-title="Works without internet">
-          <img src="assets/screenshots/4_onboarding_start.jpg" alt="Getting started" class="screenshot-slide" data-step="4/9" data-title="Get started">
-          <img src="assets/screenshots/5_engine_init.jpg" alt="One-time setup" class="screenshot-slide" data-step="5/9" data-title="One-time setup">
-          <img src="assets/screenshots/6_translate.jpg" alt="Translate by voice or text" class="screenshot-slide" data-step="6/9" data-title="Translate">
-          <img src="assets/screenshots/7_phrasebook.jpg" alt="Saved phrases" class="screenshot-slide" data-step="7/9" data-title="Your phrasebook">
-          <img src="assets/screenshots/8_history.jpg" alt="Past translations" class="screenshot-slide" data-step="8/9" data-title="Your history">
-          <img src="assets/screenshots/9_preferences.jpg" alt="Settings" class="screenshot-slide" data-step="9/9" data-title="Settings">
+          <img loading="lazy" src="assets/screenshots/1_splash.jpg" alt="GTLingo welcome screen" class="screenshot-slide active" data-step="1/9" data-title="Welcome">
+          <img loading="lazy" src="assets/screenshots/2_onboarding_speak.jpg" alt="Just speak and GTLingo listens" class="screenshot-slide" data-step="2/9" data-title="Just speak">
+          <img loading="lazy" src="assets/screenshots/3_onboarding_offline.jpg" alt="Works without internet" class="screenshot-slide" data-step="3/9" data-title="Works without internet">
+          <img loading="lazy" src="assets/screenshots/4_onboarding_start.jpg" alt="Getting started" class="screenshot-slide" data-step="4/9" data-title="Get started">
+          <img loading="lazy" src="assets/screenshots/5_engine_init.jpg" alt="One-time setup" class="screenshot-slide" data-step="5/9" data-title="One-time setup">
+          <img loading="lazy" src="assets/screenshots/6_translate.jpg" alt="Translate by voice or text" class="screenshot-slide" data-step="6/9" data-title="Translate">
+          <img loading="lazy" src="assets/screenshots/7_phrasebook.jpg" alt="Saved phrases" class="screenshot-slide" data-step="7/9" data-title="Your phrasebook">
+          <img loading="lazy" src="assets/screenshots/8_history.jpg" alt="Past translations" class="screenshot-slide" data-step="8/9" data-title="Your history">
+          <img loading="lazy" src="assets/screenshots/9_preferences.jpg" alt="Settings" class="screenshot-slide" data-step="9/9" data-title="Settings">
         </div>
 
         <button class="nav-arrow prev" id="carousel-btn-prev" title="Previous screen" aria-label="Previous screen">‹</button>
@@ -1052,16 +1059,63 @@
     </div>
   </section>
 
-  <!-- App banner -->
-  <section class="banner-section" aria-label="App preview">
-    <div class="app-banner-card">
-      <h3 class="serif-font" style="font-size: 1.75rem; margin-bottom: 0.5rem;">See it in action</h3>
-      <p style="color: var(--ink-muted); font-size: 0.95rem; max-width: 600px; margin-bottom: 1.5rem;">
-        Translate, save your favourite phrases and look back at past conversations, all in one place.
-      </p>
-      <img src="assets/app_banner.png" alt="GTLingo app screens showing the phrasebook and conversation mode" class="app-banner-img">
+  <!-- The app, on a phone you can turn -->
+  <section class="app-section" aria-labelledby="app-title">
+    <div class="app-inner">
+      <div class="app-phone" id="app-phone">
+        <img loading="lazy" src="assets/journey/screens/phrasebook.webp" width="720" height="1600" alt="The GTLingo phrasebook, with Creolese phrases such as Everything criss">
+      </div>
+      <div class="app-copy">
+        <h2 class="serif-font" id="app-title">See it in action</h2>
+        <p>Translate, save your favourite phrases and look back at past conversations, all in one place.</p>
+        <div class="app-tabs" role="group" aria-label="Choose a screen" hidden>
+          <button data-screen="phrasebook" aria-pressed="true"><b>Phrasebook</b><span>Everyday Creolese phrases, ready to use.</span></button>
+          <button data-screen="translate" aria-pressed="false"><b>Translate</b><span>Speak or type, then read or hear the answer.</span></button>
+          <button data-screen="history" aria-pressed="false"><b>History</b><span>Find a past translation again.</span></button>
+          <button data-screen="settings" aria-pressed="false"><b>Preferences</b><span>Set the voice speed and choose your view.</span></button>
+        </div>
+        <p class="app-hint" hidden>Drag the phone to turn it.</p>
+      </div>
     </div>
   </section>
+  <script type="module">
+    const host = document.getElementById('app-phone'), tabs = document.querySelector('.app-tabs')
+    if (HTMLCanvasElement.prototype.transferControlToOffscreen && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+      const near = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return
+        near.disconnect()
+        const root = new URL('assets/journey/', document.baseURI).href, worker = new Worker(root + 'phone.js')
+        const canvas = document.createElement('canvas'), size = () => [host.clientWidth, host.clientHeight, devicePixelRatio]
+        const tell = m => worker.postMessage(m), off = canvas.transferControlToOffscreen(), [w, h, dpr] = size()
+        worker.onmessage = ({ data }) => {
+          if (data !== 'ready') return worker.terminate()
+          host.append(canvas)
+          host.classList.add('live')
+          tabs.hidden = false; document.querySelector('.app-hint').hidden = false
+          new ResizeObserver(() => tell({ size: size() })).observe(host)
+          new IntersectionObserver(([e]) => tell({ play: e.isIntersecting })).observe(host)
+          let held = false
+          canvas.onpointerdown = e => { held = true; canvas.setPointerCapture(e.pointerId); host.classList.add('held'); tell({ down: [e.clientX, e.clientY] }) }
+          canvas.onpointermove = e => {
+            if (held) return tell({ move: [e.clientX, e.clientY] })
+            const b = canvas.getBoundingClientRect()
+            if (e.pointerType === 'mouse') tell({ lean: [(e.clientX - b.left) / b.width * 2 - 1, (e.clientY - b.top) / b.height * 2 - 1] })
+          }
+          canvas.onpointerup = canvas.onpointercancel = () => { if (held) { held = false; host.classList.remove('held'); tell({ up: 1 }) } }
+          canvas.onpointerleave = () => tell({ lean: [0, 0] })
+        }
+        worker.onerror = () => worker.terminate()
+        worker.postMessage({ canvas: off, root, name: 'phrasebook', w, h, dpr }, [off])
+        tabs.onclick = e => {
+          const b = e.target.closest('button')
+          if (!b || b.getAttribute('aria-pressed') === 'true') return
+          tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)))
+          tell({ show: b.dataset.screen })
+        }
+      }, { rootMargin: '900px' })
+      near.observe(host)
+    }
+  </script>
 
   <!-- Bottom CTA -->
   <section class="bottom-cta" aria-labelledby="bottom-title">
@@ -1071,7 +1125,7 @@
         Free to download. Works anywhere, even with no signal.
       </p>
       <div style="display: flex; justify-content: center; width: 100%;">
-        <a href="https://play.google.com/store" class="btn-brass" id="btn-download-bottom">
+        <a href="https://play.google.com/store/apps/details?id=com.ontech.gtlingo" class="btn-brass" id="btn-download-bottom">
           <svg style="width:20px;height:20px" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="currentColor" d="M3,5.27V18.73L16.55,12L3,5.27M17.87,11.33L19.42,12.1L17.87,12.87L16.89,12L17.87,11.33M3,3.15L17.38,10.28L19.9,11.5L20.25,11.67L20.5,11.8L20.67,11.9L20.73,12L20.67,12.1L20.5,12.2L20.25,12.33L19.9,12.5L17.38,13.72L3,20.85V3.15Z" />
           </svg>
@@ -1110,7 +1164,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; 2026 GTLingo. Developed by OneTech. All rights reserved.</p>
+      <p>&copy; 2026 GTLingo. Developed by OneTech. All rights reserved. &middot; <a href="https://www.openstreetmap.org/copyright">Map data &copy; OpenStreetMap contributors</a></p>
     </div>
   </footer>
 
@@ -1127,6 +1181,7 @@
         }
       });
 
+      if (!document.getElementById("journey").hidden) return;
       // Screenshots Carousel Logic
       const carouselSlides = document.querySelectorAll('.screenshot-slide');
       const flowDots = document.querySelectorAll('.flow-dot');
